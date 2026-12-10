@@ -1,15 +1,21 @@
-name: CI-CD Pipeline
+name: CI/CD Sicaklik Kontrol
+
 on:
- push:
- branches: [main]
- workflow_dispatch:
+  push:
+    branches:
+      - main
+
 jobs:
- test:
- runs-on: ubuntu-latest
- steps:
- - uses: actions/checkout@v4
- - uses: actions/setup-node@v4
- with:
- node-version: 22
- - name: Otomatik Test
- run: node --experimental-default-type=module test.js
+  test-ve-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Kodu cek
+        uses: actions/checkout@v4
+
+      - name: Node.js kur
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Testleri calistir
+        run: node test.js
